@@ -101,18 +101,40 @@
     cacheStatus.classList.add('ready');
   }
   if(fromDisk)showReady();
-  async function loadMaster({master}){
+  async function loadMaster({master},report){
     if(ready(master))return;
     const request=new AbortController();
-    const timeout=setTimeout(()=>request.abort(),25000);
+    // Slow connections can take minutes. Only interrupt a stalled transfer.
+    let timeout;
+    function resetTimer(){
+      clearTimeout(timeout);
+      timeout=setTimeout(()=>request.abort(),90000);
+    }
+    resetTimer();
     try{
       const response=await fetch(masterPath(master),{signal:request.signal,mode:'same-origin'});
       if(!response.ok)throw Error('Missing recording');
-      const blob=await response.blob();
+      resetTimer();
+      const reader=response.body?.getReader?.();
+      let blob;
+      if(reader){
+        const chunks=[];
+        while(true){
+          const {done,value}=await reader.read();
+          if(done)break;
+          chunks.push(value);
+          resetTimer();
+          report(value.byteLength);
+        }
+        blob=new Blob(chunks,{type:'audio/mpeg'});
+      }else{
+        blob=await response.blob();
+        report(blob.size);
+      }
       const [a,b,c]=new Uint8Array(await blob.slice(0,3).arrayBuffer());
       if(!(a===73&&b===68&&c===51||a===255&&(b&224)===224))throw Error('Invalid MP3');
       prepared.set(master,URL.createObjectURL(blob));
-      cacheStatus.textContent='已预载 '+prepared.size+' / '+bundled.length+' 首';
+      report(0);
     }finally{clearTimeout(timeout);}
   }
   prepare.onclick=async()=>{
@@ -121,8 +143,16 @@
     }
     prepare.disabled=true;
     prepare.textContent='正在预载…';
-    cacheStatus.textContent='请保持页面打开';
-    await Promise.allSettled(bundled.map(loadMaster));
+    cacheStatus.textContent='正在连接，请保持页面打开';
+    let received=0,nextUpdate=0;
+    function report(bytes){
+      received+=bytes;
+      const now=performance.now();
+      if(bytes&&now<nextUpdate)return;
+      nextUpdate=now+800;
+      cacheStatus.textContent='已预载 '+prepared.size+' / '+bundled.length+' 首 · 本次已接收 '+(received/1e6).toFixed(1)+' MB';
+    }
+    await Promise.allSettled(bundled.map(record=>loadMaster(record,report)));
     prepare.disabled=false;
     if(prepared.size===bundled.length)showReady();
     else{
