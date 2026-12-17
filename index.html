@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Hour · R&amp;B Lab — 节奏布鲁斯音乐实验室</title>
+  <meta name="description" content="从一个和弦到一段完整的 R&B 编曲。试听和弦、编辑鼓点、拆解配器、浏览经典唱片，从空白音轨开始录入自己的编曲。">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="icon" href="assets/record.svg">
+  <link rel="preload" as="image" href="assets/stage.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audio.js"></script>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="harmony.js"></script>
+  <script defer src="studies.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="archive.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.3 4.9c0-1.6 1.1-2.2 2.5-1.4l11.5 7.1c1.2.7 1.2 2 0 2.8L8.8 20.5c-1.4.8-2.5.2-2.5-1.4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke-width="1" fill="currentColor"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 1 1 18 0v4M3 14q0-2 2-2h1q2 0 2 2v4q0 2-2 2H5q-2 0-2-2zM21 14q0-2-2-2h-1q-2 0-2 2v4q0 2 2 2h1q2 0 2-2z"/></symbol>
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4" stroke-width="2.2"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.7 7.3-2.8 6.6-6.6 2.8 2.8-6.6Z"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#home" aria-label="Blue Hour 首页"><img src="assets/record.svg" alt="" width="39" height="39">Blue Hour</a>
+      <nav id="nav" aria-label="主要导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#chords">和弦色彩</a>
+        <a href="#rhythm">节奏律动</a>
+        <a href="#band">乐器配器</a>
+        <a href="#records">唱片史</a>
+      </nav>
+      <a class="pill primary studio-link" href="#studio"><svg class="icon"><use href="#waves"/></svg>创作室</a>
+      <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><svg class="icon"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-label="首页">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <div class="kicker"><i></i> RHYTHM &amp; BLUES</div>
+          <h1 aria-label="R&amp;B Lab"><span>R<span class="amp">&amp;</span>B</span>
+            <svg class="hand" viewBox="0 0 225 169" role="img" aria-label="Lab">
+              <g transform="rotate(-9 96 87)" fill="currentColor">
+                <path d="M26 69C12 67 22 39 61 19Q108 -5 94 32C84 59 32 122 15 122Q0 122 12 108C28 92 61 101 81 110Q105 122 118 114C102 133 74 119 54 113C27 104 8 113 18 119L16 116C36 105 85 34 85 21Q84 16 70 23Q35 40 26 69Z"/>
+                <path d="M117 81C120 60 101 66 86 83C65 108 79 120 98 102L118 80L113 76Q89 105 86 103Q84 94 101 80Q111 71 117 81Z"/>
+                <path d="M119 72Q110 81 104 98C97 118 117 109 141 87L141 82C122 99 104 114 123 82Q130 70 119 72Z"/>
+                <path d="M137 98C145 69 175 25 187 26C196 28 175 63 139 87L137 82C151 73 177 40 177 37Q157 55 140 107Q132 111 132 102C130 94 164 62 175 72C188 84 150 116 142 102C140 98 147 91 157 89Q146 97 151 98C155 98 176 78 166 78Q157 78 137 98Z"/>
+                <path d="M32 142Q108 117 191 123Q214 126 197 130Q140 126 32 146Q26 146 32 142ZM87 151Q107 141 168 136Q193 138 175 140Z"/>
+              </g>
+              <path transform="translate(6 -8)" d="M199 12Q200 33 215 34Q200 37 199 55Q196 37 182 34Q197 32 199 12M186 3Q187 11 193 12Q187 13 186 20Q185 13 179 12Q185 11 186 3" fill="currentColor"/>
+            </svg>
+          </h1>
+          <p>从和弦到律动，听见 R&amp;B 的每一层色彩。</p>
+          <div class="player">
+            <button type="button" class="circle primary hero-play" data-play="hero" aria-label="播放首页示范"><svg class="icon"><use href="#play"/></svg></button>
+            <div class="seek">
+              <div id="waveform" aria-hidden="true"></div>
+              <input type="range" min="0" max="1000" value="0" id="seek" aria-label="示范曲播放进度">
+            </div>
+            <span class="time"><span id="elapsed">0:00</span><em>/</em>0:24</span>
+            <div class="volume">
+              <button id="muteButton" aria-label="静音"><svg class="icon"><use href="#sound"/></svg></button>
+              <div><input id="volume" aria-label="全站音量" type="range" min="0" max="100" value="83"></div>
+            </div>
+          </div>
+          <button class="track-credit" data-about><span>Gymnopédie No. 1</span><b>·</b>R&amp;B 改编版<svg class="icon"><use href="#info"/></svg></button>
+        </div>
+        <div class="tip"><svg class="icon"><use href="#headphones"/></svg>建议佩戴耳机体验</div>
+      </div>
+    </section>
+    <div class="wrap introduction" aria-labelledby="introTitle" role="region">
+      <div>
+        <h2 id="introTitle">什么是 R&amp;B？</h2>
+        <p>R&amp;B（节奏布鲁斯）源自非裔美国人的音乐传统，融合了布鲁斯的唱腔、爵士乐的和声与福音音乐的一呼一应。</p>
+        <div class="intro-action">
+          <button id="tourStart" class="pill outline" aria-pressed="false"><svg class="icon"><use href="#compass"/></svg><span>开始新手导览</span></button>
+          <span>5 站，从和弦到编曲</span>
+        </div>
+      </div>
+      <div class="listen-along" role="group" aria-labelledby="cueHeading">
+        <h3 id="cueHeading"><svg class="icon"><use href="#headphones"/></svg>听一听这 24 秒</h3>
+        <button data-cue="0" aria-pressed="false"><span class="cue-icon"><svg class="icon"><use href="#play"/></svg></span><time datetime="PT0S">0:00</time><span>跟着电钢琴数拍，军鼓落在哪两拍？</span></button>
+        <button data-cue="12" aria-pressed="false"><span class="cue-icon"><svg class="icon"><use href="#play"/></svg></span><time datetime="PT12S">0:12</time><span>听贝斯加入，再找出电吉他的旋律。</span></button>
+      </div>
+    </div>
+    <section class="wrap block" id="chords">
+      <div class="section-head">
+        <h2>和弦色彩 <i>Chords</i></h2>
+        <div class="switch" aria-label="切换和弦视图">
+          <button data-tab="single" aria-pressed="true">单个和弦</button><button data-tab="sequence" aria-pressed="false">和弦进行</button>
+        </div>
+      </div>
+      <div id="single">
+        <div class="library-tools">
+          <div class="choices" id="families"><button>精选</button><button>六度与延伸</button><button>属与挂留</button><button>变化与减和弦</button></div>
+          <label>试听音色 <select id="chordVoice"></select></label>
+        </div>
+        <div id="chordCards" class="cards"></div>
+        <div id="details" class="details">
+          <div class="description" aria-live="polite"></div>
+          <div class="keyboard-area">
+            <div class="keyboard" id="keyboard" aria-label="虚拟键盘"></div>
+            <small>点按琴键听单音，彩色琴键标出和弦构成音。</small>
+          </div>
+        </div>
+      </div>
+      <div id="sequence" hidden class="panel">
+        <div class="controls">
+          <label class="picker">和声思路 <select id="progressions"></select></label>
+          <label class="picker">主音 <select id="tonic"></select></label>
+          <span id="routeMode"></span>
+          <div class="study-actions">
+            <button class="pill outline" id="browseStudies">全部试听</button>
+            <button class="pill primary" data-play="sequence" data-study>试听进行</button>
+          </div>
+        </div>
+        <div class="theory-title"><span id="routeDegrees"></span><small>点卡片听单个和弦，点「试听进行」听整段</small></div>
+        <div id="changes"></div>
+        <div id="analysis">
+          <div id="principle" aria-live="polite"></div>
+          <p id="sharedNotes"></p>
+        </div>
+        <details class="guide"><summary>怎么看级数和和声功能？</summary>
+          <p id="scale"></p>
+          <p>罗马数字表示根音在调里的位置。大写通常以大三和弦为基础，小写以小三和弦为基础。ø 表示半减，级数前的 ♭ 表示比同主音大调中的对应音低半音。音名里的 ♭♭ 表示重降，例如 E♭♭ 和 D 在钢琴上是同一个键，写法保留了它在和弦里的位置。</p>
+          <p>主功能给人落地感，属前为属和弦作准备，属功能则产生回到主和弦的倾向。<span id="dominantExample"></span></p>
+          <p>7、9、11、13 标出和弦的延伸音。V7/ii 读作「二级的属七」，暂时把二级当作解决目标。段落标签是用途示例，同一个进行可以用在不同乐段。</p>
+        </details>
+        <div class="library-tools"><span id="routeNote">试听采用萨蒂《第一号吉姆诺佩第》第 5–8 小节的改编，颤音琴演奏主题，电钢琴与贝斯呈现和声。</span><button id="pin" class="pill outline">在创作室参考</button></div>
+        <div id="studyLibrary" class="study-library" tabindex="-1"></div>
+      </div>
+    </section>
+    <section class="wrap block" id="rhythm">
+      <div class="section-head"><h2>节奏律动 <i>Groove</i></h2><button class="pill primary" data-play="groove">播放鼓点</button></div>
+      <div class="panel">
+        <div class="controls">
+          <div id="grooves" class="choices"><button>经典反拍</button><button>摇摆切分</button><button>半拍律动</button><button>极简骨架</button><button>开镲切分</button><button>半拍拍手</button></div>
+          <label class="picker">鼓组 <select id="kit"></select></label>
+        </div><div class="controls beat-controls">
+          <label class="slider"><span>速度 <output id="bpmNow"></output> BPM</span><input id="tempo" type="range" min="50" max="160"></label>
+          <label class="slider"><span>摇摆 <output id="swingNow"></output>%</span><input id="swing" type="range" min="0" max="66"></label>
+          <button class="plain" id="clearGrid">清空鼓点</button><button class="plain" id="restoreGrid"><svg class="icon"><use href="#reset"/></svg>重置</button>
+        </div>
+        <div class="steps" id="steps"></div>
+        <p id="grooveNote" class="sub"></p>
+        <div class="footnote">每格是一个十六分音符。六种练习会同步到配器合奏。想写自己的节奏，可以先清空鼓点，在格子里输入，再带入创作室。</div>
+        <button id="takeBeat" class="pill outline" hidden>将自编鼓点写入当前小节</button>
+      </div>
+    </section>
+    <section class="wrap block" id="band">
+      <div class="section-head"><h2>乐器配器 <i>Instruments</i></h2><button class="pill primary" data-play="band">播放合奏</button></div>
+      <p class="lead">四个声部各有三种音色。播放合奏后切换音色，或按「独听」分辨起音与尾音。</p>
+      <div id="instruments"></div>
+    </section>
+    <section class="wrap block" id="records">
+      <div class="section-head">
+        <h2>R&amp;B 唱片史 <i>Records</i></h2>
+        <div class="switch" aria-label="唱片浏览方式">
+          <button id="byEra" aria-pressed="true">年代听赏</button>
+          <button id="allRecords" aria-pressed="false">全部唱片</button>
+        </div>
+      </div>
+      <div class="archive-intro lead">
+        <p id="archiveIntro"></p>
+        <div class="preload-tools">
+          <button id="prepareRecords" class="small-btn" aria-describedby="cacheStatus">预载两首原声</button>
+          <small id="cacheStatus" role="status">9.3 MB · 本页有效</small>
+        </div>
+      </div>
+      <div id="eras" role="group" aria-label="选择年代"></div>
+      <div id="listeningRoom">
+        <article id="eraStory" aria-live="polite" aria-atomic="true"></article>
+        <div id="shelf" aria-label="代表唱片"></div>
+      </div>
+      <div id="eraMove">
+        <button id="prevEra" class="pill outline">上一年代</button>
+        <button id="nextEra" class="pill outline">下一年代</button>
+      </div>
+    </section>
+    <section class="wrap block" id="studio">
+      <div class="section-head"><h2>创作室 <i>Studio</i></h2>
+        <div class="tools"><button id="startPractice" class="small-btn" aria-controls="practice" aria-expanded="false">新手跟练</button><button id="deskHelp" class="plain"><svg class="icon"><use href="#info"/></svg>操作指南</button><button id="full" class="plain">展开工作台</button></div>
+      </div>
+      <p class="lead">选择音轨，在格子里写入和弦、旋律、贝斯和鼓点。第一次编曲？点「新手跟练」试着写一小节。</p>
+      <div class="desk">
+        <div class="tools master">
+          <button class="circle primary" data-play="studio" title="播放编曲"></button>
+          <button id="rewind" class="plain" aria-label="回到开头" title="回到开头"><svg class="icon"><use href="#reset"/></svg></button>
+          <span id="studioTime"></span>
+          <button id="cycle" class="small-btn" aria-pressed="false">循环本段</button><button id="follow" class="small-btn" aria-pressed="true">跟随播放</button>
+          <label><input id="studioTempo" type="number" min="50" max="160" value="80"> BPM</label>
+          <label>摇摆 <input id="studioSwing" type="number" min="0" max="66" value="0"> %</label>
+          <div class="tools history"><button class="plain" id="undo">撤销</button><button class="plain" id="redo">重做</button></div>
+          <button class="pill outline" id="export"><svg class="icon"><use href="#note"/></svg>导出 WAV</button>
+        </div>
+        <div class="arrange">
+          <div class="map-area"><div id="timeline"></div><div id="mini" aria-label="当前乐段音轨概览"></div></div>
+          <div class="tools segment-tools">
+            <label>段落 <select id="type"></select></label>
+            <label>长度 <select id="barCount"></select></label>
+            <button id="duplicate">复制乐段</button><button id="moveEarlier">前移</button><button id="moveLater">后移</button><button id="remove">删除乐段</button>
+            <span id="partTip"></span>
+          </div>
+        </div>
+        <div class="workspace">
+          <div class="rack" id="rack"></div>
+          <div class="roll">
+            <div class="barTools tools">
+              <strong id="activeTrack"></strong>
+              <div id="bars"></div>
+              <button id="copyBar" title="复制这一小节的全部音轨">复制小节</button>
+              <button id="pasteBar" title="用复制的小节替换当前小节">粘贴</button>
+            </div>
+            <div id="palette"></div>
+            <div id="practice" role="region" aria-label="创作室新手跟练" tabindex="-1" hidden>
+              <div aria-live="polite" aria-atomic="true">
+                <strong id="practiceStep"></strong>
+                <p id="practiceHint"></p>
+              </div>
+              <button id="hearBar" class="pill primary" hidden>回听本小节</button>
+              <button id="practiceExit" class="plain">退出跟练</button>
+            </div>
+            <div class="roll-window">
+              <div id="pianoRoll"></div>
+            </div>
+            <div class="tools under-roll"><span id="rollTip"></span><button id="clearBar">清空本轨当前小节</button></div>
+          </div>
+        </div>
+        <div class="tools desk-footer"><span id="saved" role="status"></span>
+          <button id="saveFile">下载工程</button><button id="loadFile">打开工程</button>
+          <input type="file" id="projectFile" accept=".json,application/json" hidden><button id="fresh">新建空白工程</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="brand" href="#home"><img src="assets/record.svg" alt="" width="35" height="35">Blue Hour</a>
+        <button data-about>音乐与资料来源</button><a href="#home">回到顶部</a>
+      </div>
+      <div class="watermark">《生成式人工智能及编程实践 2026年秋学期》</div>
+    </div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modalHeading"><button id="closeModal" aria-label="关闭" class="circle"><svg class="icon"><use href="#close"/></svg></button><div id="modalBody"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

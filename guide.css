@@ -1,0 +1,90 @@
+/* A short introduction and two entry points into the same recording. */
+.introduction{
+  display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(36px,6.6vw,112px);
+  align-items:center;padding:clamp(32px,3vw,54px) 0 clamp(36px,3.8vw,60px);
+  border-bottom:1px solid var(--edge);
+}
+#introTitle{font-size:clamp(1.38rem,1.8vw,1.85rem);letter-spacing:0}
+.introduction p{line-height:1.9;margin:11px 0 19px;color:#ceccd8;text-wrap:pretty}
+.intro-action,.listen-along h3,.tour-stop,.tour-nav,.tour-message strong,#practice{
+  display:flex;align-items:center;
+}
+.intro-action{gap:9px 16px;flex-wrap:wrap}
+.intro-action>span{font-size:.9rem;color:#b8b4c7}
+#tourStart,.tour-nav .pill,#hearBar{min-height:37px;font-size:.9rem;padding-inline:16px}
+#tourStart,.tour-nav .pill{border-color:#645985;color:#d4cbff;background:#b9a2ff09}
+#tourStart:hover,.tour-nav .pill:hover,#startPractice:hover{background:#332c4c;color:white}
+.listen-along h3{gap:10px;font-size:1.04rem;letter-spacing:.03em;color:#d3c9ff;margin-bottom:8px;font-weight:550}
+.listen-along button{
+  display:grid;grid-template-columns:29px auto 1fr;align-items:center;gap:13px;
+  padding:12px 0;min-height:56px;width:100%;text-align:left;color:#dad7e3;line-height:1.6;
+}
+.listen-along button+button{border-top:1px solid #2f2c39}
+.listen-along button span:last-child{text-wrap:balance}
+.listen-along time{font:500 .9rem/1.3 ui-monospace,Menlo,monospace;color:#c5bafa}
+.cue-icon{display:grid;place-items:center;aspect-ratio:1;border:1px solid #595368;border-radius:50%;color:var(--lilac)}
+.cue-icon .icon{width:15px;height:15px}
+.listen-along button:is(:hover,[aria-pressed=true]){color:white}
+.listen-along button:is(:hover,[aria-pressed=true]) .cue-icon{color:#191428;background:var(--lilac);border-color:transparent}
+@media(min-width:1051px) and (max-height:780px){
+  .introduction{padding-top:23px}
+  .introduction p{line-height:1.75;margin-block:8px 13px}
+  .listen-along button{min-height:49px;padding-block:9px}
+}
+
+/* In-flow instructions leave the lesson and its controls available. */
+.tour-stop,#practice{
+  gap:20px;justify-content:space-between;color:#e3def7;background:linear-gradient(105deg,#27213c,#191826);
+  box-shadow:inset 3px 0 #b9a6fe;border-radius:3px 12px 12px 3px;outline:none;
+}
+.tour-stop{margin:0 0 26px;padding:14px 20px}
+.tour-stop + .lead{margin-top:0}
+.tour-message strong,#practiceStep{font-size:.9rem;color:#cebfff;font-weight:600;gap:8px}
+.tour-message strong span{color:#afa4ce;font-weight:400}
+.tour-message p,#practiceHint{margin-top:4px;line-height:1.66;text-wrap:pretty}
+.tour-nav{gap:18px;flex-shrink:0;flex-wrap:wrap}
+.tour-nav .plain,#practiceExit{font-size:.89rem;white-space:nowrap}
+:is(.tour-nav,#practice) .plain:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#studio .section-head{flex-wrap:wrap}
+#studio .section-head .tools{gap:18px}
+#startPractice{color:#d8cfff;border-color:#71649b}
+#studio:has(.tour-stop:not([hidden])) :is(#startPractice,.lead){display:none}
+#practice{padding:12px 15px;gap:12px;margin:12px 0;scroll-margin-top:12px}
+#practice>div{flex:1}
+#practiceHint{font-size:.92rem;margin:3px 0 0}
+#practice[data-step="3"]{box-shadow:inset 3px 0 #99dacc;background:#19302f}
+#practice[data-step="3"] #practiceStep{color:#a7e4d7}
+#practice:not([hidden])[data-step="0"]+.roll-window .rowLabel{background:#38314f}
+#practice:not([hidden])[data-step="0"]+.roll-window [data-test]:before{
+  content:"";display:inline-block;margin-right:6px;border:5px solid transparent;
+  border-left:7px solid currentColor;border-right:0;
+}
+#practice:not([hidden])[data-step="1"]+.roll-window{outline:2px solid #bca9f9;outline-offset:2px}
+#practice:not([hidden])[data-step="1"]+.roll-window .slot:enabled:hover{background:#644d88}
+@media(max-width:1060px){
+  .introduction{grid-template-columns:1.05fr 1fr;gap:4vw}
+  .listen-along button{gap:10px}
+  .tour-stop{align-items:flex-start;flex-direction:column;gap:12px}
+  #practice{flex-wrap:wrap}
+  #practice>div{flex-basis:100%}
+}
+@media(max-width:760px){
+  .introduction{grid-template-columns:1fr;gap:24px;padding:22px 0}
+  .introduction p{margin:8px 0 15px;line-height:1.8}
+  .listen-along h3{margin:0}
+  .intro-action{column-gap:11px}
+  #tourStart,.tour-nav .pill{padding-inline:12px}
+  .intro-action{row-gap:7px}
+  .intro-action>span{font-size:.87rem}
+  .listen-along button{grid-template-columns:26px auto 1fr;font-size:.94rem}
+  .tour-stop{margin-bottom:20px;padding:13px 15px;font-size:.96rem}
+  .tour-nav,#studio .section-head .tools{gap:14px}
+  #practice{padding:10px 12px}
+  .expanded #practice{scroll-margin-top:90px}
+}
+@media(max-width:385px){
+  .tour-nav{gap:11px}
+  .tour-nav .pill{font-size:.86rem;padding-inline:10px}
+  #studio .section-head .tools{gap:12px}
+  #startPractice{padding-inline:9px}
+}
